@@ -1,3 +1,4 @@
-## 2024-05-21 - Optimization of large static assets
-**Learning:** Loading large, static JSON files (like 300KB) statically at the top of a React file forces the bundler to include it in the main chunk, significantly slowing down initial load time.
-**Action:** Use dynamic imports (e.g., `await import('./data.json')`) inside event handlers when the data is not immediately needed on initial render. This allows Vite to automatically code-split the JSON into a separate chunk.
+## 2024-05-18 - Clock Component Lazy State Initialization
+
+**Learning:** Found a Clock component (`src/components/Clock.tsx`) updating every second via `setInterval`, where `useState(new Date())` was unnecessarily allocating a new `Date` object on *every single render*.
+**Action:** Applied lazy state initialization `useState(() => new Date())` so the initial Date object is only created once on mount, rather than repeatedly and immediately discarded on every subsequent re-render.
