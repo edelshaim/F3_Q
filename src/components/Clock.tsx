@@ -5,7 +5,11 @@ interface ClockProps {
 }
 
 export const Clock: React.FC<ClockProps> = React.memo(({ variant }) => {
-  const [currentTime, setCurrentTime] = useState(new Date());
+  // ⚡ Bolt Optimization:
+  // Using lazy initialization `useState(() => new Date())` instead of `useState(new Date())`
+  // prevents instantiating a new Date object on every render of this component.
+  // Although small, it avoids unnecessary work during re-renders, fulfilling the Bolt philosophy.
+  const [currentTime, setCurrentTime] = useState(() => new Date());
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
